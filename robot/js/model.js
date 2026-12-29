@@ -10,7 +10,7 @@ import { DOF, createFrames, forward } from './kinematics.js';
 import { Hoses } from './hoses.js';
 
 /** Lettering on the forearm. */
-const LABEL = 'KUKA';
+const LABEL = 'JAKSON';
 
 /** Palette slots written by tools/robot/bake.mjs: [colour, roughness, metalness]. */
 const PALETTE = [
@@ -88,18 +88,23 @@ function robotMaterial() {
 
 /** Block letters, drawn by hand so no font has to be downloaded. */
 function labelTexture() {
-  const canvas = Object.assign(document.createElement('canvas'), { width: 512, height: 144 });
+  const canvas = Object.assign(document.createElement('canvas'), { width: 768, height: 144 });
   const ctx = canvas.getContext('2d');
-  const glyphs = {
-    K: 'M0 0H26V38L64 0H98L52 47L102 100H67L26 57V100H0Z',
-    U: 'M0 0H26V70Q26 78 34 78H66Q74 78 74 70V0H100V74Q100 100 74 100H26Q0 100 0 74Z',
-    A: 'M34 0H68L104 100H76L70 82H32L26 100H-2ZM51 24L39 62H63Z',
+  const glyphs = { // [advance, outline]
+    J: [84, 'M48 0H74V74Q74 100 48 100H24Q-2 100 -2 74V64H24V70Q24 78 32 78H40Q48 78 48 70Z'],
+    A: [110, 'M34 0H68L104 100H76L70 82H32L26 100H-2ZM51 24L39 62H63Z'],
+    K: [106, 'M0 0H26V38L64 0H98L52 47L102 100H67L26 57V100H0Z'],
+    S: [103, 'M26 0H92V22H32Q26 22 26 28V33Q26 39 32 39H68Q94 39 94 63V76Q94 100 68 100H2V78H62Q68 78 68 72V67Q68 61 62 61H26Q0 61 0 37V24Q0 0 26 0Z'],
+    O: [109, 'M26 0H74Q100 0 100 26V74Q100 100 74 100H26Q0 100 0 74V26Q0 0 26 0ZM34 22Q26 22 26 30V70Q26 78 34 78H66Q74 78 74 70V30Q74 22 66 22Z'],
+    N: [100, 'M0 0H28L74 62V0H100V100H72L26 38V100H0Z'],
   };
   ctx.fillStyle = '#121315';
-  ctx.setTransform(1.12, 0, 0, 1.16, 18, 14);
-  for (const letter of LABEL) {
-    ctx.fill(new Path2D(glyphs[letter]), 'evenodd');
-    ctx.translate(108, 0);
+  const letters = [...LABEL].map((letter) => glyphs[letter]);
+  const length = letters.reduce((sum, [advance]) => sum + advance, 0);
+  ctx.setTransform(1.12, 0, 0, 1.16, (canvas.width - length * 1.12) / 2, 14);
+  for (const [advance, outline] of letters) {
+    ctx.fill(new Path2D(outline), 'evenodd');
+    ctx.translate(advance, 0);
   }
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
