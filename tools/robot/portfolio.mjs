@@ -70,13 +70,13 @@ const host = (page) => page.evaluate(() => document.querySelector('.robot-stage'
   await page.mouse.up();
   assert.ok(Math.abs(dragged[1] - held[1]) > 0.03, 'dragging does not move A2');
 
-  for (const [id, expected] of [['about', 'skills-grid'], ['projects', 'projects-grid'], ['contact', 'contact-form']]) {
+  for (const id of ['about', 'projects', 'contact']) {
     await page.mouse.move(500, 420);
     await page.evaluate((id) => scrollTo({ top: document.getElementById(id).offsetTop - 80, behavior: 'instant' }), id);
-    await page.waitForTimeout(id === 'contact' ? 1900 : 3200);
-    assert.equal(await host(page), expected);
+    await page.waitForTimeout(800);
+    assert.match(await host(page), /hero-image/, `the robot left the hero for ${id}`);
+    assert.equal(await page.locator('.robot-stage').count(), 1);
     await save(page, `site-${id}`);
-    if (id === 'contact') { await page.waitForTimeout(750); await save(page, 'site-contact-2'); }
   }
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(600);
@@ -98,7 +98,7 @@ const host = (page) => page.evaluate(() => document.querySelector('.robot-stage'
       else resolve(dts.slice(2).sort((a, b) => a - b));
     })(begin);
   }));
-  console.log(`desktop   follows cursor, drags, 3 sections, idle at 0 frames; frame median ${pace[pace.length >> 1].toFixed(1)} ms, p95 ${pace[Math.floor(pace.length * 0.95)].toFixed(1)} ms`);
+  console.log(`desktop   follows cursor, drags, stays in the hero, idle at 0 frames; frame median ${pace[pace.length >> 1].toFixed(1)} ms, p95 ${pace[Math.floor(pace.length * 0.95)].toFixed(1)} ms`);
   await page.close();
 }
 
