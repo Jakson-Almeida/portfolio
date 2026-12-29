@@ -310,6 +310,98 @@ body {
   font-size: 1.1rem;
 }
 
+/* Robot: replaces the profile card once it is ready (robot/js/hero.js) */
+.hero-image {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 560px;
+}
+
+.profile-card {
+  width: 100%;
+}
+
+.robot-live .profile-card {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.robot-stage {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.robot-stage.visible {
+  opacity: 1;
+}
+
+.robot-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Dissolves the floor before the canvas ends; the arm above it is untouched */
+.robot-stage:not(.perched) canvas {
+  --fade: linear-gradient(#000 52%, transparent 66%), radial-gradient(50% 36% at 50% 70%, #000 45%, transparent);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+
+.robot-photo {
+  position: absolute;
+  top: -80px;
+  left: -80px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 5px solid var(--primary-color);
+  background-color: var(--bg-tertiary);
+  object-fit: cover;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.robot-link {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.robot-link:hover {
+  color: var(--primary-color);
+}
+
+/* In the other sections it stands, smaller, on the edge of the content */
+.skills-grid,
+.projects-grid,
+.contact-form {
+  position: relative;
+}
+
+.robot-stage.perched {
+  inset: auto 0 100% auto;
+  width: 320px;
+  height: 192px; /* what is left below the navbar after a menu jump */
+  pointer-events: none;
+}
+
+.skills-grid > .robot-stage.perched {
+  height: 240px;
+}
+
+.robot-stage.perched .robot-photo,
+.robot-stage.perched .robot-link {
+  display: none;
+}
+
 /* Section Styles */
 section {
   padding: 5rem 0;
@@ -626,6 +718,10 @@ section {
     grid-template-columns: 1fr;
     text-align: center;
     gap: 2rem;
+  }
+  
+  .hero-image {
+    min-height: 400px;
   }
   
   .hero-title {

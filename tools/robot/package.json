@@ -1,0 +1,22 @@
+{
+  "name": "robot-tools",
+  "private": true,
+  "type": "module",
+  "description": "Offline tooling for /robot: bakes the 3D model, slims three.js and runs the tests. Nothing here ships to the browser.",
+  "scripts": {
+    "bake": "node bake.mjs",
+    "vendor": "esbuild three-slim.js --bundle --format=esm --minify --legal-comments=eof --outfile=../../robot/vendor/three.slim.js",
+    "test": "node --test",
+    "check": "node check.mjs",
+    "shots": "node shots.mjs",
+    "serve": "node serve.mjs",
+    "portfolio": "node portfolio.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "meshoptimizer": "1.3.0",
+    "playwright-core": "1.66.1",
+    "three": "0.188.0",
+    "three-mesh-bvh": "0.10.1"
+  }
+}

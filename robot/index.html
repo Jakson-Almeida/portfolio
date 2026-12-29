@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot arm: forward kinematics | Jakson Almeida</title>
+    <meta name="description" content="Interactive 3D industrial manipulator driven by its forward kinematics.">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="robot.css">
+    <link rel="preload" href="assets/robot.mesh" as="fetch" crossorigin>
+    <script type="importmap">{ "imports": { "three": "./vendor/three.slim.js" } }</script>
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+    <canvas id="stage" aria-label="3D industrial robot arm. Drag a link to rotate its joint, drag the background to orbit."></canvas>
+    <p id="message" role="status"></p>
+
+    <details class="panel" open>
+        <summary>Forward kinematics</summary>
+        <div id="joints"></div>
+        <dl class="pose" aria-label="Flange pose">
+            <div><dt>X</dt><dd id="x"></dd></div>
+            <div><dt>Y</dt><dd id="y"></dd></div>
+            <div><dt>Z</dt><dd id="z"></dd></div>
+            <div><dt>A</dt><dd id="a"></dd></div>
+            <div><dt>B</dt><dd id="b"></dd></div>
+            <div><dt>C</dt><dd id="c"></dd></div>
+        </dl>
+        <div class="actions">
+            <button id="play" type="button">Play demo</button>
+            <button id="home" type="button">Home</button>
+            <button id="clear" type="button">Clear path</button>
+        </div>
+    </details>
+</body>
+</html>
